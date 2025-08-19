@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tarex — Luxury Watches & Accessories</title>
+  <meta name="description" content="Tarex — Luxury watches, leather straps, chains and rings. Demo storefront (HTML/CSS/JS only)." />
+  <style>
+    /* =========================
+       Tarex — Elegant theme
+       ========================= */
+    :root{
+      --bg:#0b0b0b;
+      --panel:#121212;
+      --accent:#d4af37;     /* gold */
+      --accent-2:#b88d2a;
+      --muted:#bdbdbd;
+      --glass: rgba(255,255,255,0.02);
+      --radius:12px;
+      --card-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg) 0%, #090909 100%);
+      color:#f4f4f4;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:80px;
+    }
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:80;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:18px 28px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(255,255,255,0.02));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+    }
+    .brand{display:flex; gap:14px; align-items:center}
+    .logo{
+      width:52px; height:52px; border-radius:50%;
+      background: radial-gradient(circle at 30% 25%, #ffd966, #b88d2a 60%);
+      display:flex; align-items:center; justify-content:center;
+      color:#0b0b0b; font-weight:900; font-size:20px; box-shadow: inset 0 -6px 12px rgba(0,0,0,0.5);
+    }
+    .brand-text h1{margin:0;font-size:18px;color:var(--accent)}
+    .brand-text p{margin:0;font-size:12px;color:var(--muted)}
+
+    .nav-center{flex:1; display:flex; justify-content:center}
+    .search {
+      width:540px; max-width:60vw; display:flex; gap:8px; align-items:center;
+      border-radius:12px; padding:6px; background:var(--glass); border:1px solid rgba(255,255,255,0.03)
+    }
+    .search input{
+      flex:1; padding:10px 12px; border-radius:8px; border: none; outline:none;
+      background:transparent; color:inherit; font-size:14px;
+    }
+    .search button{
+      padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#000; font-weight:700;
+    }
+
+    .nav-actions{display:flex; gap:10px; align-items:center}
+    .btn{
+      padding:8px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.04);
+      background:transparent; color:var(--muted); cursor:pointer; font-weight:600;
+    }
+    .btn:hover{color:var(--accent)}
+    .btn.primary{
+      background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#000; border:none;
+    }
+    .cart-btn{position:relative}
+    .cart-count{
+      position:absolute; right:-6px; top:-6px; background:#ff3b30; color:#fff;
+      min-width:20px; height:20px; display:flex; align-items:center; justify-content:center;
+      border-radius:999px; font-size:12px; padding:0 6px; font-weight:700;
+      box-shadow:0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    /* HERO */
+    .hero{
+      display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center;
+      padding:42px 28px;
+    }
+    .hero-left h2{font-size:34px;margin:0;color:var(--accent)}
+    .hero-left p{margin:10px 0 0;color:var(--muted); max-width:64ch}
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+      padding:18px; border-radius:14px; border:1px solid rgba(212,175,55,0.08); box-shadow:var(--card-shadow)
+    }
+    .hero-card .price{color:var(--accent); font-weight:800; font-size:18px}
+
+    /* CATEGORIES */
+    .tabs{display:flex; gap:8px; padding:0 28px 10px}
+    .tab{padding:8px 12px; border-radius:999px; color:var(--muted); background:transparent; border:1px solid rgba(255,255,255,0.02); cursor:pointer}
+    .tab.active{background: linear-gradient(90deg, rgba(212,175,55,0.14), rgba(0,0,0,0.02)); color:var(--accent); border-color:rgba(212,175,55,0.08)}
+
+    /* GRID */
+    .container{padding:14px 28px 60px}
+    .section-title{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+    .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:18px}
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));
+      border-radius:12px; padding:12px; border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.6); display:flex; flex-direction:column;
+    }
+    .thumb{
+      height:170px; border-radius:10px; overflow:hidden; background:#111; display:flex; align-items:center; justify-content:center;
+    }
+    .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+    .prod-title{font-weight:700; margin:10px 0 6px}
+    .prod-desc{font-size:13px; color:var(--muted); margin:0}
+    .prod-meta{display:flex; justify-content:space-between; align-items:center; margin-top:10px}
+    .price{color:var(--accent); font-weight:800}
+
+    .prod-actions{display:flex; gap:8px; margin-top:12px}
+    .small{padding:8px 10px; border-radius:10px; border:none; cursor:pointer; font-weight:700}
+    .small.outline{background:transparent; border:1px solid rgba(255,255,255,0.03); color:var(--muted)}
+    .small.buy{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#000}
+
+    /* CART MODAL */
+    .modal-backdrop{
+      position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center; z-index:200;
+    }
+    .modal{background:linear-gradient(180deg, #0f0f0f, #121212); width:920px; max-width:95%; border-radius:12px; padding:18px; box-shadow:var(--card-shadow)}
+    .modal h3{margin:0 0 8px}
+    .cart-list{max-height:420px; overflow:auto; margin-top:12px}
+    .cart-item{display:flex; gap:12px; padding:12px; border-radius:10px; align-items:center; border:1px solid rgba(255,255,255,0.02); margin-bottom:10px}
+    .cart-item img{width:84px; height:84px; object-fit:cover; border-radius:8px}
+    .cart-item .meta{flex:1}
+    .qty{display:flex; gap:6px; align-items:center}
+    .qty button{padding:6px 9px; border-radius:8px; background:var(--glass); border:1px solid rgba(255,255,255,0.02); color:var(--muted); cursor:pointer}
+    .cart-footer{display:flex; justify-content:space-between; align-items:center; margin-top:12px}
+
+    /* CHECKOUT */
+    .checkout{
+      margin-top:30px; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+      padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.03);
+    }
+    .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .form-row{display:flex; flex-direction:column; gap:6px}
+    input[type="text"], input[type="email"], input[type="tel"], textarea, select{
+      padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit;
+      outline:none;
+    }
+    label{font-size:13px; color:var(--muted)}
+
+    /* FOOTER */
+    footer{padding:26px 28px; border-top:1px solid rgba(255,255,255,0.03); color:var(--muted); display:flex; justify-content:space-between; align-items:center; margin-top:30px}
+
+    /* RESPONSIVE */
+    @media (max-width:940px){
+      .hero{grid-template-columns:1fr; padding:28px}
+      .nav-center{display:none}
+    }
+    @media (max-width:560px){
+      .form-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(auto-fill, minmax(180px,1fr))}
+      .thumb{height:140px}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .center{display:flex; align-items:center; justify-content:center}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+<!-- Sign In / Sign Up Overlay -->
+<div id="auth-overlay" style="position: fixed; top:0; left:0; width:100%; height:100%; 
+    background: url('your-blur-leather-watch.jpg') center/cover no-repeat; backdrop-filter: blur(5px); 
+    display:flex; justify-content:center; align-items:center; z-index:9999;">
+  <div style="background: rgba(255,255,255,0.95); padding: 30px; border-radius: 15px; text-align:center; width: 300px; box-shadow: 0 0 15px rgba(0,0,0,0.3);">
+    <h2 style="color:#333;">Sign In / Sign Up</h2>
+    <form id="auth-form">
+      <input type="email" placeholder="Email" required 
+             style="width:100%; margin:10px 0; padding:10px; border:1px solid #ccc; border-radius:5px; color:#000; background:#fff;">
+      <input type="password" placeholder="Password" required 
+             style="width:100%; margin:10px 0; padding:10px; border:1px solid #ccc; border-radius:5px; color:#000; background:#fff;">
+      <button type="submit" 
+              style="width:100%; padding:10px; margin-top:10px; background:#333; color:#fff; border:none; border-radius:5px; cursor:pointer;">
+        Submit
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById('auth-form').addEventListener('submit', function(e){
+    e.preventDefault(); // Form submit rok do
+    document.getElementById('auth-overlay').style.display = 'none'; // Overlay hide karo
+});
+</script>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="brand">
+      <div class="logo">T</div>
+      <div class="brand-text">
+        <h1>Tarex</h1>
+        <p>Luxury Watches & Accessories</p>
+      </div>
+    </div>
+
+    <div class="nav-center">
+      <div class="search">
+        <input id="searchInput" placeholder="Search watches, rings, chains..." aria-label="search products" />
+        <button id="searchBtn">Search</button>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn" id="collectionsBtn">Collections</button>
+      <button class="btn" id="signinBtn">Sign in</button>
+      <button class="btn" id="signupBtn">Sign up</button>
+
+      <div class="cart-btn">
+        <button class="btn" id="openCartBtn" aria-label="open cart">Cart 🛒</button>
+        <div class="cart-count" id="cartCount">0</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <h2>Timeless craft. Modern elegance.</h2>
+    <p>Hand-picked watches and fine accessories. Explore leather-strapped classics, stainless-steel chronographs, and curated jewelry to match.</p>
+
+    <div style="margin-top:14px; display:flex; gap:10px; align-items:center">
+      <div style="background:rgba(255,255,255,0.02); padding:8px 12px; border-radius:999px; color:var(--muted)">Free worldwide shipping</div>
+      <div style="background:rgba(255,255,255,0.02); padding:8px 12px; border-radius:999px; color:var(--muted)">2-year warranty</div>
+      <div style="background:rgba(255,255,255,0.02); padding:8px 12px; border-radius:999px; color:var(--muted)">Easy returns</div>
+    </div>
+  </div>
+
+  <aside class="hero-card">
+    <div class="thumb" style="height:250px">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Featured Watch" style="width:100%; height:100%; object-fit:cover; border-radius:10px;" />
+    </div>
+    <h3>Featured — Tarex Royal Chrono</h3>
+    <p class="muted" style="margin:6px 0">Automatic · Sapphire · 18K Gold PVD · Leather</p>
+    <div style="display:flex; gap:10px; align-items:center; margin-top:10px">
+      <div style="font-size:20px; font-weight:900; color:var(--accent)" class="price">$4,499</div>
+      <button class="btn primary" onclick="addToCartById('w1')">Add to cart</button>
+    </div>
+  </aside>
+</section>
+
+<!-- PRODUCT IMAGES -->
+<!-- Leather Watches -->
+<div class="thumb"><img src="https://provenancewatches.com/cdn/shop/files/SCVM001_Seiko_Laurel_Historic_Collection_Samurai_Strap.jpg?v=1744551656&width=1946" alt="Aurel Vintage Leather" /></div>
+<div class="thumb"><img src="https://thebelfaire.com/cdn/shop/files/2_aa0d1bf3-4409-4ffa-ad7d-a25c1ebeaa65.jpg?v=1735073679" alt="Belmonte Heritage" /></div>
+
+
+<!-- Steel Watches -->
+<div class="thumb"><img src="https://www.fashionbeans.com/wp-content/uploads/2022/09/Best-Moon-Phase-Watches_timeavenuevenezuela.jpg" alt="Crescent Marine" /></div>
+<div class="thumb"><img src="https://www.jbw.com/cdn/shop/files/jbw-orion-j6408a-stainless-steel-navy-leather-diamond-watch-angle.png?v=1742568263&width=1100" alt="Orion Precision" /></div>
+
+<!-- Chains -->
+<div class="thumb"><img src="https://adinareyter.com/cdn/shop/products/N1246_DETAIL.jpg?v=1683226648" alt="Golden Link Chain" /></div>
+<div class="thumb"><img src="https://wildprairiesilver.com/wp-content/uploads/2022/02/DSC_3527-600x600.jpg" alt="Sable Rope Chain" /></div>
+
+
+<!-- Rings -->
+
+<div class="thumb"><img src="https://www.sagabands.com/cdn/shop/products/THE-REGENT--Tungsten-Ring-With-Ironwood-_-Rose-Gold-Trim-Saga-Bands_81601237-b894-4026-9d50-8a59b53985a6.jpg?v=1660646594" alt="Regent Band" /></div>
+<div class="thumb"><img src="https://www.diamora.co/cdn/shop/files/8d97ece4-5fe7-43f6-ab5d-ce05a4ba1290.jpg?v=1717783208" alt="Solis Signet" /></div>
+<div class="thumb"><img src="https://i.pinimg.com/736x/23/97/3b/23973b5a5cf93048613689cf18571051.jpg" alt="Oro Crest" /></div>
+
+
+  <!-- CATEGORIES / TABS -->
+  <div class="tabs" role="tablist" aria-label="Product categories">
+    <button class="tab active" data-cat="all">All</button>
+    <button class="tab" data-cat="leather">Leather Watches</button>
+    <button class="tab" data-cat="steel">Steel Watches</button>
+    <button class="tab" data-cat="rings">Rings</button>
+    <button class="tab" data-cat="chains">Chains</button>
+  </div>
+
+  <!-- PRODUCTS -->
+  <main class="container">
+    <div class="section-title">
+      <h3 style="margin:0">Popular Picks</h3>
+      <div class="muted">Showing <strong id="visibleCount">20</strong> items</div>
+    </div>
+
+    <div class="grid" id="productGrid">
+      <!-- LEATHER WATCHES (w1-w5) -->
+      <article class="card" data-cat="leather" data-id="w1" data-price="155" data-title="Tarex Royal Chrono">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDUzfHx8ZW58MHx8fHx8&ixlib=rb-4.0.3&q=60&w=3000" alt="Tarex Royal Chrono"/></div>
+        <div class="prod-title">Tarex Royal Chrono</div>
+        <div class="prod-desc muted">Automatic · 18K Gold PVD · Leather strap</div>
+        <div class="prod-meta">
+          <div class="price">$750</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('w1')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('w1')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="leather" data-id="w2" data-price="179" data-title="Aurel Vintage Leather">
+        <div class="thumb"><img src="https://provenancewatches.com/cdn/shop/files/SCVM001_Seiko_Laurel_Historic_Collection_Samurai_Strap.jpg?v=1744551656&width=1946" alt="Aurel Vintage Leather"/></div>
+        <div class="prod-title">Aurel Vintage Leather</div>
+        <div class="prod-desc muted">Quartz · Brown calf leather · Sapphire</div>
+        <div class="prod-meta">
+          <div class="price">$799</div>
+          <div class="muted">Limited</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('w2')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('w2')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="leather" data-id="w3" data-price="299" data-title="Monte Classic Leather">
+        <div class="thumb"><img src="https://aodour.pk/cdn/shop/files/aa538fd4-4291-4d91-bde2-973a569a229b.png?v=1747305520&width=640" alt="Monte Classic Leather"/></div>
+        <div class="prod-title">Monte Classic Leather</div>
+        <div class="prod-desc muted">Automatic · Classic dial · Leather</div>
+        <div class="prod-meta">
+          <div class="price">$699</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('w3')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('w3')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="leather" data-id="w4" data-price="199" data-title="Belmonte Heritage">
+        <div class="thumb"><img src="https://thebelfaire.com/cdn/shop/files/2_aa0d1bf3-4409-4ffa-ad7d-a25c1ebeaa65.jpg?v=1735073679" alt="Belmonte Heritage"/></div>
+        <div class="prod-title">Belmonte Heritage</div>
+        <div class="prod-desc muted">Automatic · Heritage design · Leather</div>
+        <div class="prod-meta">
+          <div class="price">$999</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('w4')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('w4')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="leather" data-id="w5" data-price="139" data-title="Lucien Atelier">
+        <div class="thumb"><img src="https://preview.redd.it/lucius-atelier-build-v0-3idlm9iet8zc1.jpg?width=640&crop=smart&auto=webp&s=0ca2f9ac16dd4b9a774d353bd1b197a8b802f971" alt="Lucien Atelier"/></div>
+        <div class="prod-title">Lucien Atelier</div>
+        <div class="prod-desc muted">Swiss quartz · Leather · Minimal</div>
+        <div class="prod-meta">
+          <div class="price">$399</div>
+          <div class="muted">Limited</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('w5')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('w5')">Add to cart</button>
+        </div>
+      </article>
+
+      <!-- STEEL WATCHES (s1-s5) -->
+      <article class="card" data-cat="steel" data-id="s1" data-price="719" data-title="Eterna Steel">
+        <div class="thumb"><img src="https://cdn.oiritaly.it/image-storage/795b8630-c2b1-4c13-b9bb-eecb9b12acc2/prod%7Cimg_zoom" alt="Eterna Steel"/></div>
+        <div class="prod-title">Eterna Steel</div>
+        <div class="prod-desc muted">Stainless steel · Chronograph · Sapphire</div>
+        <div class="prod-meta">
+          <div class="price">$999</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('s1')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('s1')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="steel" data-id="s2" data-price="399" data-title="Argent Chrono">
+        <div class="thumb"><img src="https://selectionrs.com/95721-marketplace_default/ferrari-watch-chronographe-ferrari-acier-argent-fe0830729.jpg" alt="Argent Chrono"/></div>
+        <div class="prod-title">Argent Chrono</div>
+        <div class="prod-desc muted">Quartz · Silver steel · Water-resistant</div>
+        <div class="prod-meta">
+          <div class="price">$799</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('s2')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('s2')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="steel" data-id="s3" data-price="479" data-title="Voyager Steel">
+        <div class="thumb"><img src="https://m.media-amazon.com/images/I/41N7QHzZQJL._SY900_.jpg" alt="Voyager Steel"/></div>
+        <div class="prod-title">Voyager Steel</div>
+        <div class="prod-desc muted">Automatic · Diver style · 200m</div>
+        <div class="prod-meta">
+          <div class="price">$899</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('s3')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('s3')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="steel" data-id="s4" data-price="529" data-title="Crescent Marine">
+        <div class="thumb"><img src="https://www.fashionbeans.com/wp-content/uploads/2022/09/Best-Moon-Phase-Watches_timeavenuevenezuela.jpg" alt="Crescent Marine"/></div>
+        <div class="prod-title">Crescent Marine</div>
+        <div class="prod-desc muted">Chronometer · Solid steel bracelet</div>
+        <div class="prod-meta">
+          <div class="price">$699</div>
+          <div class="muted">Limited</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('s4')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('s4')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="steel" data-id="s5" data-price="799" data-title="Orion Precision">
+        <div class="thumb"><img src="https://www.jbw.com/cdn/shop/files/jbw-orion-j6408a-stainless-steel-navy-leather-diamond-watch-angle.png?v=1742568263&width=1100" alt="Orion Precision"/></div>
+        <div class="prod-title">Orion Precision</div>
+        <div class="prod-desc muted">Automatic · Chronograph · Sapphire</div>
+        <div class="prod-meta">
+          <div class="price">$799</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('s5')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('s5')">Add to cart</button>
+        </div>
+      </article>
+
+      <!-- CHAINS (ch1-ch5) -->
+      <article class="card" data-cat="chains" data-id="ch1" data-price="49" data-title="Golden Link Chain">
+        <div class="thumb"><img src="https://adinareyter.com/cdn/shop/products/N1246_DETAIL.jpg?v=1683226648" alt="Golden Link Chain"/></div>
+        <div class="prod-title">Golden Link Chain</div>
+        <div class="prod-desc muted">18K PVD · 50cm</div>
+        <div class="prod-meta">
+          <div class="price">$70</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('ch1')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('ch1')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="chains" data-id="ch2" data-price="99" data-title="Regal Curb Chain">
+        <div class="thumb"><img src="https://m.media-amazon.com/images/I/616bgMb7y6L._UY1100_.jpg" alt="Regal Curb Chain"/></div>
+        <div class="prod-title">Regal Curb Chain</div>
+        <div class="prod-desc muted">Solid plated · 55cm</div>
+        <div class="prod-meta">
+          <div class="price">$99</div>
+          <div class="muted">Limited</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('ch2')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('ch2')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="chains" data-id="ch3" data-price="79" data-title="Sable Rope Chain">
+        <div class="thumb"><img src="https://wildprairiesilver.com/wp-content/uploads/2022/02/DSC_3527-600x600.jpg" alt="Sable Rope Chain"/></div>
+        <div class="prod-title">Sable Rope Chain</div>
+        <div class="prod-desc muted">Polished finish · 48cm</div>
+        <div class="prod-meta">
+          <div class="price">$79</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('ch3')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('ch3')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="chains" data-id="ch4" data-price="99" data-title="Aurum Figaro">
+        <div class="thumb"><img src="https://i.ebayimg.com/images/g/x5wAAOxylpNTSKvd/s-l400.jpg" alt="Aurum Figaro"/></div>
+        <div class="prod-title">Aurum Figaro</div>
+        <div class="prod-desc muted">18K PVD · Designer cut</div>
+        <div class="prod-meta">
+          <div class="price">$99</div>
+          <div class="muted">Limited</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('ch4')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('ch4')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="chains" data-id="ch5" data-price="79" data-title="Nova Cuban Link">
+        <div class="thumb"><img src="https://image.made-in-china.com/365f3j00CcvbSKVtfDkH/Fashion-Simple-Plain-Jewelry-Brass-18K-Gold-Plated-Punk-Long-Baguette-Blank-Bar-Cuban-Link-Chain-Necklaces-for-Women-Gifts.webp" alt="Nova Cuban Link"/></div>
+        <div class="prod-title">Nova Cuban Link</div>
+        <div class="prod-desc muted">Plated · 60cm</div>
+        <div class="prod-meta">
+          <div class="price">$99</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('ch5')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('ch5')">Add to cart</button>
+        </div>
+      </article>
+
+      <!-- RINGS (r1-r5) -->
+      <article class="card" data-cat="rings" data-id="r1" data-price="49" data-title="Tarex Signet Ring">
+        <div class="thumb"><img src="https://i.ebayimg.com/images/g/hYYAAOSw~BxmkTAZ/s-l1200.jpg" alt="Tarex Signet Ring"/></div>
+        <div class="prod-title">Tarex Signet Ring</div>
+        <div class="prod-desc muted">Gold plated stainless · Polished</div>
+        <div class="prod-meta">
+          <div class="price">$99</div>
+          <div class="muted">Limited</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('r1')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('r1')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="rings" data-id="r2" data-price="59" data-title="Regent Band">
+        <div class="thumb"><img src="https://www.sagabands.com/cdn/shop/products/THE-REGENT--Tungsten-Ring-With-Ironwood-_-Rose-Gold-Trim-Saga-Bands_81601237-b894-4026-9d50-8a59b53985a6.jpg?v=1660646594" alt="Regent Band"/></div>
+        <div class="prod-title">Regent Band</div>
+        <div class="prod-desc muted">Polished · Classic</div>
+        <div class="prod-meta">
+          <div class="price">$49</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('r2')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('r2')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="rings" data-id="r3" data-price="69" data-title="Solis Signet">
+        <div class="thumb"><img src="https://www.diamora.co/cdn/shop/files/8d97ece4-5fe7-43f6-ab5d-ce05a4ba1290.jpg?v=1717783208" alt="Solis Signet"/></div>
+        <div class="prod-title">Solis Signet</div>
+        <div class="prod-desc muted">Brushed finish · Engravable</div>
+        <div class="prod-meta">
+          <div class="price">$69</div>
+          <div class="muted">Limited</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('r3')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('r3')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="rings" data-id="r4" data-price="99" data-title="Aster Minimal">
+        <div class="thumb"><img src="https://www.silverworks.com/cdn/shop/files/ginee_20231020101841738_2919007654.jpg?v=1753985138&width=1445" alt="Aster Minimal"/></div>
+        <div class="prod-title">Aster Minimal</div>
+        <div class="prod-desc muted">Modern · Polished</div>
+        <div class="prod-meta">
+          <div class="price">$29</div>
+          <div class="muted">In stock</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('r4')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('r4')">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="rings" data-id="r5" data-price="79" data-title="Oro Crest">
+        <div class="thumb"><img src="https://i.pinimg.com/736x/23/97/3b/23973b5a5cf93048613689cf18571051.jpg" alt="Oro Crest"/></div>
+        <div class="prod-title">Oro Crest</div>
+        <div class="prod-desc muted">Gold plated · Statement</div>
+        <div class="prod-meta">
+          <div class="price">$70</div>
+          <div class="muted">Limited</div>
+        </div>
+        <div class="prod-actions">
+          <button class="small outline" onclick="quickView('r5')">Quick view</button>
+          <button class="small buy" onclick="addToCartById('r5')">Add to cart</button>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Banner -->
+    <div style="margin-top:18px; display:flex; justify-content:space-between; align-items:center; padding:12px; border-radius:12px; background:linear-gradient(90deg, rgba(212,175,55,0.05), rgba(0,0,0,0.02)); border:1px solid rgba(212,175,55,0.04)">
+      <div>
+        <strong>Curated Collections</strong>
+        <div class="muted" style="margin-top:6px">Explore limited editions and exclusive bundles.</div>
+      </div>
+      <div>
+        <button class="btn primary" onclick="scrollToCheckout()">Checkout</button>
+      </div>
+    </div>
+
+    <!-- CHECKOUT (in same page) -->
+    <section id="checkout" class="checkout" aria-labelledby="checkoutTitle">
+      <h3 id="checkoutTitle">Checkout</h3>
+      <p class="muted" style="margin-top:6px">Fill shipping details to complete your order. This demo does not process payments.</p>
+
+      <div style="display:flex; gap:20px; margin-top:10px; flex-wrap:wrap">
+        <div style="flex:1; min-width:320px">
+          <div style="margin-top:10px">
+            <label for="fullname">Full name</label>
+            <input id="fullname" type="text" placeholder="e.g. John Doe" />
+          </div>
+          <div style="margin-top:10px">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="your@email.com" />
+          </div>
+          <div style="margin-top:10px">
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel" placeholder="+1 555 555 555" />
+          </div>
+          <div style="margin-top:10px">
+            <label for="address">Address</label>
+            <input id="address" type="text" placeholder="Street address, building, etc." />
+          </div>
+          <div style="display:flex; gap:10px; margin-top:10px">
+            <div style="flex:1">
+              <label for="city">City</label>
+              <input id="city" type="text" placeholder="City" />
+            </div>
+            <div style="flex:1">
+              <label for="postal">Postal</label>
+              <input id="postal" type="text" placeholder="Postal code" />
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label for="country">Country</label>
+            <select id="country">
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Pakistan</option>
+              <option>Germany</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn primary" id="placeOrderBtn">Place Order</button>
+            <span id="checkoutMsg" class="muted" style="margin-left:12px"></span>
+          </div>
+        </div>
+
+        <div style="width:360px; min-width:260px">
+          <div style="font-weight:800; font-size:16px">Order summary</div>
+          <div id="summaryList" style="margin-top:10px"></div>
+          <div style="display:flex; justify-content:space-between; margin-top:12px; font-weight:800">
+            <div>Subtotal</div>
+            <div id="summarySubtotal" class="price">$0</div>
+          </div>
+          <div class="muted" style="margin-top:8px; font-size:13px">Shipping calculated at checkout. Taxes may apply.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CART MODAL -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Cart">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3>Your Cart</h3>
+        <div><button class="btn" onclick="closeCart()">Close</button></div>
+      </div>
+
+      <div class="cart-list" id="cartList">
+        <!-- items injected by JS -->
+      </div>
+
+      <div class="cart-footer">
+        <div style="font-weight:800">Total: <span id="cartTotal" class="price">$0</span></div>
+        <div style="display:flex; gap:8px">
+          <button class="btn" onclick="clearCart()">Clear</button>
+          <button class="btn primary" onclick="scrollToCheckout()">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN / SIGNUP MODALS (simple client-side demo) -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Authentication">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 id="authTitle">Sign in</h3>
+        <div><button class="btn" onclick="closeAuth()">Close</button></div>
+      </div>
+
+      <div id="authBody" style="margin-top:12px">
+        <!-- signin form -->
+        <div id="signinForm">
+          <label for="siEmail">Email</label>
+          <input id="siEmail" type="email" placeholder="you@email.com" />
+          <div style="margin-top:8px">
+            <label for="siPass">Password</label>
+            <input id="siPass" type="password" placeholder="password" />
+          </div>
+          <div style="margin-top:12px; display:flex; gap:8px">
+            <button class="btn primary" onclick="doSignIn()">Sign in</button>
+            <button class="btn" onclick="showSignup()">Create account</button>
+            <div id="authMsg" class="muted" style="align-self:center; margin-left:12px"></div>
+          </div>
+        </div>
+
+        <!-- signup form -->
+        <div id="signupForm" class="hidden">
+          <label for="suName">Full name</label>
+          <input id="suName" type="text" placeholder="Your full name" />
+          <div style="margin-top:8px">
+            <label for="suEmail">Email</label>
+            <input id="suEmail" type="email" placeholder="you@email.com" />
+          </div>
+          <div style="margin-top:8px">
+            <label for="suPass">Password</label>
+            <input id="suPass" type="password" placeholder="password" />
+          </div>
+          <div style="margin-top:12px; display:flex; gap:8px">
+            <button class="btn primary" onclick="doSignUp()">Create account</button>
+            <button class="btn" onclick="showSignin()">Back to sign in</button>
+            <div id="signupMsg" class="muted" style="align-self:center; margin-left:12px"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© <strong>Tarex</strong> — Luxury Watches & Accessories</div>
+    <div style="display:flex; gap:12px; align-items:center">
+      <div class="muted">Privacy</div>
+      <div class="muted">Terms</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================
+       Minimal client-side store JS
+       - products are rendered in HTML directly (data attributes)
+       - cart stored in localStorage for persistence
+       - basic auth simulation (localStorage)
+       ============================ */
+
+    // Helpers
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+    // --- Cart state (persisted) ---
+    const CART_KEY = 'tarex_cart_v1';
+    const USER_KEY = 'tarex_user_v1';
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+
+    // initialize UI
+    function updateCartCount(){
+      const count = Object.values(cart).reduce((s,i)=>s + i.qty, 0);
+      $('#cartCount').innerText = count;
+    }
+    function saveCart(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartCount(); renderSummary(); }
+
+    // Add / remove
+    function addToCartById(id){
+      // find product element
+      const el = document.querySelector(`[data-id="${id}"]`);
+      if(!el) return alert('Product not found');
+      const title = el.dataset.title;
+      const price = Number(el.dataset.price);
+      const thumb = el.querySelector('img') ? el.querySelector('img').src : '';
+      if(cart[id]) cart[id].qty += 1;
+      else cart[id] = { id, title, price, qty:1, thumb };
+      saveCart();
+      showMiniNotif(title + ' added to cart');
+    }
+
+    function setQty(id, qty){
+      if(!cart[id]) return;
+      cart[id].qty = qty;
+      if(cart[id].qty <= 0) delete cart[id];
+      saveCart(); renderCartList();
+    }
+    function removeFromCart(id){
+      delete cart[id];
+      saveCart(); renderCartList();
+    }
+    function clearCart(){
+      if(!confirm('Clear cart?')) return;
+      cart = {}; saveCart(); renderCartList();
+    }
+
+    // Render cart modal list
+    function renderCartList(){
+      const list = $('#cartList');
+      list.innerHTML = '';
+      const keys = Object.keys(cart);
+      if(keys.length === 0){
+        list.innerHTML = '<div class="muted center" style="padding:18px">Your cart is empty.</div>';
+      } else {
+        keys.forEach(k => {
+          const it = cart[k];
+          const el = document.createElement('div');
+          el.className = 'cart-item';
+          el.innerHTML = `
+            <img src="${it.thumb}" alt="${escapeHtml(it.title)}" />
+            <div class="meta">
+              <div style="font-weight:800">${escapeHtml(it.title)}</div>
+              <div class="muted" style="font-size:13px">$${formatPrice(it.price)} each</div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px">
+              <div class="qty">
+                <button onclick="setQty('${it.id}', ${Math.max(0, it.qty-1)})">-</button>
+                <div style="min-width:28px; text-align:center">${it.qty}</div>
+                <button onclick="setQty('${it.id}', ${it.qty+1})">+</button>
+              </div>
+              <div style="display:flex; gap:8px">
+                <button class="btn" onclick="removeFromCart('${it.id}')">Remove</button>
+              </div>
+            </div>
+          `;
+          list.appendChild(el);
+        });
+      }
+      // update total
+      $('#cartTotal').innerText = '$' + formatPrice(calculateTotal());
+      updateCartCount();
+    }
+
+    function calculateTotal(){
+      return Object.values(cart).reduce((s,i)=>s + i.price * i.qty, 0);
+    }
+    function formatPrice(n){ return Number(n).toLocaleString(undefined, {maximumFractionDigits:2}); }
+    function escapeHtml(s){ return (s+'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+    // cart modal controls
+    function openCart(){
+      renderCartList();
+      $('#cartModal').style.display = 'flex';
+      $('#cartModal').setAttribute('aria-hidden','false');
+    }
+    function closeCart(){ $('#cartModal').style.display = 'none'; $('#cartModal').setAttribute('aria-hidden','true'); }
+
+    // quick view
+    function quickView(id){
+      const el = document.querySelector(`[data-id="${id}"]`);
+      if(!el) return;
+      const title = el.dataset.title;
+      const price = el.dataset.price;
+      alert(`${title}\nPrice: $${price}\n\nThis is a demo quick view. Use "Add to cart" to buy.`);
+    }
+
+    // search & tabs
+    function applySearch(){
+      const q = $('#searchInput').value.trim().toLowerCase();
+      const active = document.querySelector('.tab.active')?.dataset.cat || 'all';
+      const cards = $$('#productGrid .card');
+      let shown = 0;
+      cards.forEach(c => {
+        const title = (c.dataset.title || '').toLowerCase();
+        const desc = (c.querySelector('.prod-desc')?.innerText || '').toLowerCase();
+        const cat = c.dataset.cat;
+        const matchQ = q === '' || title.includes(q) || desc.includes(q);
+        const matchCat = active === 'all' || active === cat;
+        const show = matchQ && matchCat;
+        c.style.display = show ? 'flex' : 'none';
+        if(show) shown++;
+      });
+      $('#visibleCount').innerText = shown;
+    }
+
+    // tabs
+    $$('.tab').forEach(t => t.addEventListener('click', e => {
+      $$('.tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      applySearch();
+    }));
+
+    // search handlers
+    $('#searchBtn').addEventListener('click', applySearch);
+    $('#searchInput').addEventListener('keydown', e => { if(e.key === 'Enter') applySearch() });
+
+    // open cart btn
+    $('#openCartBtn').addEventListener('click', openCart);
+
+    // checkout summary render
+    function renderSummary(){
+      const list = $('#summaryList');
+      list.innerHTML = '';
+      const keys = Object.keys(cart);
+      if(keys.length === 0){
+        list.innerHTML = '<div class="muted">No items in cart.</div>';
+      } else {
+        keys.forEach(k => {
+          const it = cart[k];
+          const row = document.createElement('div');
+          row.style.display='flex'; row.style.justifyContent='space-between'; row.style.padding='6px 0';
+          row.innerHTML = `<div>${escapeHtml(it.title)} × ${it.qty}</div><div class="muted">$${formatPrice(it.price * it.qty)}</div>`;
+          list.appendChild(row);
+        });
+      }
+      $('#summarySubtotal').innerText = '$' + formatPrice(calculateTotal());
+    }
+
+    // checkout actions
+    function scrollToCheckout(){
+      closeCart(); window.scrollTo({top: document.getElementById('checkout').offsetTop - 80, behavior:'smooth'});
+    }
+    $('#placeOrderBtn').addEventListener('click', () => {
+      const required = ['fullname','email','phone','address','city','postal','country'];
+      let ok = true;
+      required.forEach(id => {
+        const el = document.getElementById(id);
+        if(!el || !el.value.trim()) ok = false;
+      });
+      if(!ok) {
+        $('#checkoutMsg').innerText = 'Please fill all required fields.';
+        setTimeout(()=>$('#checkoutMsg').innerText = '', 4000);
+        return;
+      }
+      if(Object.keys(cart).length === 0){
+        $('#checkoutMsg').innerText = 'Your cart is empty.';
+        setTimeout(()=>$('#checkoutMsg').innerText = '', 3000);
+        return;
+      }
+      // mock placing order
+      $('#checkoutMsg').innerText = 'Placing order...';
+      setTimeout(() => {
+        const orderId = 'TARX-' + Math.floor(Math.random() * 900000 + 100000);
+        $('#checkoutMsg').innerText = `Order placed — ${orderId}. Thank you!`;
+        cart = {}; saveCart(); renderCartList(); renderSummary();
+        // clear form
+        ['fullname','email','phone','address','city','postal'].forEach(id => { const e=document.getElementById(id); if(e) e.value=''; });
+      }, 1000);
+    });
+
+    // MINI notifications (small)
+    function showMiniNotif(msg){
+      const n = document.createElement('div');
+      n.innerText = msg; n.style.position='fixed'; n.style.right='16px'; n.style.bottom='20px'; n.style.background='rgba(0,0,0,0.8)';
+      n.style.padding='10px 14px'; n.style.borderRadius='10px'; n.style.boxShadow='0 8px 20px rgba(0,0,0,0.6)'; n.style.zIndex=9999;
+      document.body.appendChild(n);
+      setTimeout(()=> n.style.opacity = '0', 1600);
+      setTimeout(()=> n.remove(), 2000);
+    }
+
+    // Auth modal simple demo
+    function showSignup(){ $('#signinForm').classList.add('hidden'); $('#signupForm').classList.remove('hidden'); $('#authTitle').innerText='Create account'; $('#authModal').style.display='flex'; $('#authModal').setAttribute('aria-hidden','false'); }
+    function showSignin(){ $('#signinForm').classList.remove('hidden'); $('#signupForm').classList.add('hidden'); $('#authTitle').innerText='Sign in'; }
+    function closeAuth(){ $('#authModal').style.display='none'; $('#authModal').setAttribute('aria-hidden','true'); }
+    function doSignIn(){ $('#authMsg').innerText='Signed in (demo)'; setTimeout(()=>$('#authMsg').innerText='',2000); closeAuth(); }
+    function doSignUp(){ $('#signupMsg').innerText='Account created (demo)'; setTimeout(()=>$('#signupMsg').innerText='',2000); closeAuth(); }
+
+    // init
+    saveCart();
+    renderCartList();
+    renderSummary();
+
+  </script>
+</body>
+</html>
